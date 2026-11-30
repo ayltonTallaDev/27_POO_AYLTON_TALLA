@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="aylton.talla.pachas.farmasystem.controller.ProductController"
+      spacing="12" style="-fx-padding: 16;">
+    <Label text="Inventario de productos"/>
+    <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+        <placeholder>
+            <Label text="No hay productos activos"/>
+        </placeholder>
+        <columns>
+            <TableColumn fx:id="codeColumn" text="Código" prefWidth="95"/>
+            <TableColumn fx:id="nameColumn" text="Producto" prefWidth="170"/>
+            <TableColumn fx:id="categoryColumn" text="Categoría" prefWidth="130"/>
+            <TableColumn fx:id="presentationColumn" text="Presentación" prefWidth="130"/>
+            <TableColumn fx:id="priceColumn" text="Precio" prefWidth="85"/>
+            <TableColumn fx:id="stockColumn" text="Stock" prefWidth="75"/>
+        </columns>
+    </TableView>
+    <GridPane hgap="12" vgap="8">
+        <Label text="Código" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="codeField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Producto" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+        <Label text="Categoría" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="categoryBox" promptText="Selecciona una categoría"
+                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Presentación" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="presentationBox" promptText="Selecciona una presentación"
+                  GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+        <Label text="Precio" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="priceField" promptText="Ej. 5.50"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Stock" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        <TextField fx:id="stockField" text="0"
+                   GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+        <Label text="Origen" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="originBox" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <CheckBox fx:id="availableBox" text="Disponible" selected="true"
+                  GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+        <Button text="Registrar" onAction="#registerProduct"
+                GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+    </GridPane>
+</VBox>
